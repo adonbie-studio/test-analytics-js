@@ -1,6 +1,6 @@
 // Client commun des adaptateurs JavaScript de Test Analytics. Node 18+, sans
 // dépendance. Utilisé par les adaptateurs Playwright, Cypress et Cucumber de ce dossier ;
-// réutilisable pour un outil maison (contrat : docs/integration/live-contract.md).
+// réutilisable pour un outil maison (contrat live v1 : guide d'intégration de votre instance).
 //
 //   const { LiveClient, uploadReport } = require('test-analytics-live/client');
 //   const live = new LiveClient(process.env, { framework: 'OTHER', prefix: 'mon-outil' });
@@ -9,7 +9,8 @@
 //   await live.finish(total);
 //   await uploadReport('report.xml', process.env, { format: 'junit-xml', runId: live.runId });
 //
-// Le live ne gêne jamais les tests : toute erreur est avalée, le client se désactive.
+// Le live ne gêne jamais les tests : toute erreur est interceptée et signalée par un
+// avertissement, le client se désactive.
 'use strict';
 
 const fs = require('node:fs');
@@ -242,7 +243,7 @@ function mergedJunit(directory, since = 0) {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<testsuites>\n${parts.join('\n')}\n</testsuites>\n`;
 }
 
-// Dépôt d'un rapport final (TEST_ANALYTICS_UPLOAD=1) : sans CI, toutes formules ; comme la
+// Dépôt d'un rapport final (TEST_ANALYTICS_UPLOAD=1) : aussi sans CI ; comme la
 // CLI, URL et clé viennent des variables ou de `test-analytics login`.
 // `file` peut être un dossier de rapports JUnit (voir mergedJunit).
 async function uploadReport(file, env, { fetchImpl = globalThis.fetch, runId, format, framework, since } = {}) {

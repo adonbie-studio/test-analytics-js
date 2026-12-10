@@ -4,7 +4,7 @@
 //
 // TEST_ANALYTICS_LIVE=1 : suivi en direct ; TEST_ANALYTICS_UPLOAD=1 : envoi du rapport
 // Cucumber JSON (premier --format json:…, ou TEST_ANALYTICS_REPORT) en fin d'exécution, sans
-// CI, toutes formules. L'identité est celle du parseur Cucumber JSON de la plateforme : suite =
+// CI. L'identité est celle du parseur Cucumber JSON de la plateforme : suite =
 // nom de la fonctionnalité, nom du scénario (« [example N] » pour les lignes d'un plan de
 // scénario), fichier .feature ; statut calculé avec les mêmes règles (étape en échec, hook en
 // échec = ERROR, ambiguë = ERROR, en attente ou non définie = SKIPPED).
@@ -13,7 +13,7 @@
 const fs = require('node:fs');
 const { LiveClient, uploadReport, enabled } = require('./client.js');
 
-// Statut normalisé d'un scénario, comme `cucumber_json._status`.
+// Statut normalisé d'un scénario, avec les règles du parseur Cucumber JSON de la plateforme.
 function scenarioStatus(steps) {
   for (const s of steps) if (s.status === 'FAILED') return s.hook ? 'ERROR' : 'FAILED';
   if (steps.some((s) => s.status === 'AMBIGUOUS')) return 'ERROR';

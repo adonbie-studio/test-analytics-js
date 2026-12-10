@@ -1,6 +1,6 @@
 {
   "name": "test-analytics-live",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Adaptateurs JavaScript de Test Analytics : live et envoi des rapports (Playwright, Cypress, Cucumber)",
   "license": "MIT",
   "repository": { "type": "git", "url": "git+https://github.com/adonbie-studio/test-analytics-js.git" },

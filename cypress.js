@@ -8,13 +8,14 @@
 //
 // TEST_ANALYTICS_LIVE=1 : suivi en direct, à la fin de chaque spec (Cypress ne donne les
 // résultats côté Node qu'à ce moment) ; TEST_ANALYTICS_UPLOAD=1 : envoi des rapports JUnit de
-// cette exécution en fin de run (sans CI, toutes formules). URL et clé : variables ou
+// cette exécution en fin de run (aussi sans CI). URL et clé : variables ou
 // `test-analytics login`. L'identité envoyée est celle du rapport `junit` de Cypress : suite =
 // describe le plus proche (« Root Suite » hors describe), nom = titre complet, fichier de la
 // spec pour les seuls tests hors describe. Comme dans ce rapport, l'échec d'un hook devient
 // le test « "before all" hook for "titre" » et les tests sautés (`it.skip`, suite d'un hook en
-// échec), absents du rapport, ne sont pas envoyés. Cypress n'accepte qu'un gestionnaire par événement : avec un
-// autre plugin sur after:spec / after:run, appelez `afterSpec` / `afterRun` renvoyés.
+// échec), absents du rapport, ne sont pas envoyés. Cypress n'accepte qu'un gestionnaire par
+// événement : avec un autre plugin sur after:spec / after:run, appelez `afterSpec` /
+// `afterRun` renvoyés.
 'use strict';
 
 const path = require('node:path');

@@ -4,9 +4,9 @@
 //   reporter: [['json', { outputFile: 'report.json' }], ['test-analytics-live/playwright']],
 //
 // TEST_ANALYTICS_LIVE=1 : suivi en direct ; TEST_ANALYTICS_UPLOAD=1 : envoi du rapport JSON en
-// fin d'exécution (sans CI, toutes formules). URL et clé : variables ou `test-analytics login`.
+// fin d'exécution (aussi sans CI). URL et clé : variables ou `test-analytics login`.
 // Sans CI ni TEST_ANALYTICS_RUN_ID, un identifiant local est généré. Le live ne gêne jamais
-// les tests : toute erreur est avalée et le rapport final fait foi. L'identité envoyée est
+// les tests : toute erreur est interceptée et le rapport final fait foi. L'identité envoyée est
 // celle du rapport JSON de Playwright (fichier relatif à rootDir, titres des describe, titre et
 // project), pour que la plateforme reconnaisse les mêmes tests.
 'use strict';
