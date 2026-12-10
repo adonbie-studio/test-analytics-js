@@ -1,0 +1,19 @@
+{
+  "name": "test-analytics-live",
+  "version": "1.0.0",
+  "description": "Adaptateurs JavaScript de Test Analytics : live et envoi des rapports (Playwright, Cypress, Cucumber)",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/adonbie-studio/test-analytics-js.git" },
+  "bugs": { "url": "https://github.com/adonbie-studio/test-analytics-js/issues" },
+  "keywords": ["playwright", "cypress", "cucumber", "reporter", "test-analytics"],
+  "main": "client.js",
+  "exports": {
+    "./client": "./client.js",
+    "./playwright": "./playwright.js",
+    "./cypress": "./cypress.js",
+    "./cucumber": "./cucumber.js"
+  },
+  "files": ["client.js", "playwright.js", "cypress.js", "cucumber.js"],
+  "engines": { "node": ">=18" },
+  "scripts": { "test": "node --test" }
+}
